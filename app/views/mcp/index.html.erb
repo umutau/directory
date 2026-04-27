@@ -1,0 +1,48 @@
+<% content_for :title, "AI Search" %>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-2xl font-semibold tracking-tight">AI Search</h1>
+    <p class="mt-1 text-sm text-slate-600">Ask in plain language; only confirmed places are listed.</p>
+  </div>
+  <div class="flex items-center gap-2">
+    <%= link_to "Browse places", places_path, class: "inline-flex items-center rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700" %>
+  </div>
+</div>
+
+<div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+  <%= form_with url: mcp_path, method: :get, local: true, class: "space-y-4" do |form| %>
+    <div>
+      <%= form.label :q, "Your request", class: "block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :q,
+                          value: @text,
+                          placeholder: "e.g. doctors in Rellingen",
+                          class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      <%= link_to "Clear", mcp_path, class: "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+      <%= form.submit "Search", class: "inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer" %>
+    </div>
+  <% end %>
+</div>
+
+<% if @text.present? && @filters.present? %>
+<script>
+  console.log("<%= @filters.inspect %>");
+</script>
+  <div class="mt-6 space-y-3">
+    <% if @places&.any? %>
+      <% @places.each do |place| %>
+        <%= render "places/place_card", place: place %>
+      <% end %>
+      
+      <nav class="pagy-nav flex items-center justify-center gap-2 mt-6">
+        <%== @pagy.series_nav %>
+      </nav>
+    <% else %>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700 shadow-sm">
+        No places found for this AI query.
+      </div>
+    <% end %>
+  </div>
+<% end %>

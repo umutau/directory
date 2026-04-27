@@ -1,0 +1,13 @@
+<% content_for :title, "Edit place" %>
+
+<div class="mx-auto max-w-3xl">
+  <div class="flex items-center justify-between gap-4">
+    <h1 class="text-2xl font-semibold tracking-tight">Edit place</h1>
+    <%= link_to "Back to places", admin_places_path, class: "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+  </div>
+
+  <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <%= render "form" %>
+  </div>
+</div>
+

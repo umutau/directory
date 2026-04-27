@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Directory of businesses and locations in Hamburg" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Directory">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <div class="min-h-screen bg-slate-50 text-slate-900">
+      <header class="border-b bg-white">
+        <div class="mx-auto max-w-5xl px-4 py-4">
+          <div class="flex items-center justify-between gap-4">
+            <div class="font-semibold tracking-tight">
+              <%= link_to "Directory of businesses and locations in Hamburg", root_path %>
+            </div>
+            <nav class="flex items-center gap-2 text-sm">
+              <%= link_to "Add new place",
+                          new_place_path,
+                          class: "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-700 hover:bg-slate-50" %>
+              <%= link_to "Search by AI",
+                          mcp_path,
+                          class: "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-700 hover:bg-slate-50" %>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-5xl px-4 py-8">
+        <% if flash[:notice] %>
+          <div class="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-900">
+            <%= flash[:notice] %>
+          </div>
+        <% end %>
+
+        <% if flash[:alert] %>
+          <div class="mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-rose-900">
+            <%= flash[:alert] %>
+          </div>
+        <% end %>
+
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+</html>

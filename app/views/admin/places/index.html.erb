@@ -1,0 +1,61 @@
+<% content_for :title, "Admin - Places" %>
+
+<div class="flex flex-wrap items-center justify-between gap-4">
+  <div>
+    <h1 class="text-2xl font-semibold tracking-tight">Places</h1>
+    <p class="mt-1 text-sm text-slate-600">Review submissions and confirm listings.</p>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <%= link_to "Back to admin", admin_root_path, class: "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+    <%= button_to "Logout", admin_logout_path, method: :delete, class: "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+  </div>
+</div>
+
+<div class="mt-6 flex flex-wrap items-end gap-3">
+  <%= form_with url: admin_places_path, method: :get, local: true, class: "flex flex-wrap items-end gap-3" do |form| %>
+    <div>
+      <%= form.label :confirmed, "Filter", class: "block text-sm font-medium text-slate-700" %>
+      <%= form.select :confirmed,
+                      [["All", ""], ["Confirmed", "true"], ["Unconfirmed", "false"]],
+                      { selected: (@confirmed_filter == :all ? "" : @confirmed_filter.to_s) },
+                      class: "mt-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <%= form.submit "Apply", class: "inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700" %>
+  <% end %>
+</div>
+
+<div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+  <table class="min-w-full divide-y divide-slate-200">
+    <thead class="bg-slate-50">
+      <tr>
+        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Name</th>
+        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Category</th>
+        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Confirmed</th>
+        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Created</th>
+        <th class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200">
+      <% @places.each do |place| %>
+        <tr>
+          <td class="px-4 py-3 text-sm font-medium text-slate-900"><%= place.name %></td>
+          <td class="px-4 py-3 text-sm text-slate-700"><%= place.category&.name %></td>
+          <td class="px-4 py-3 text-sm">
+            <% if place.confirmed? %>
+              <span class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">Confirmed</span>
+            <% else %>
+              <span class="inline-flex items-center rounded-full bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-700 ring-1 ring-inset ring-slate-200">Pending</span>
+            <% end %>
+          </td>
+          <td class="px-4 py-3 text-sm text-slate-700"><%= place.created_at&.to_fs(:short) %></td>
+          <td class="px-4 py-3 text-right text-sm">
+            <%= link_to "Edit", edit_admin_place_path(place), class: "font-semibold text-indigo-700 hover:text-indigo-900" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

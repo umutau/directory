@@ -1,0 +1,25 @@
+<%= form_with model: [:admin, @category], local: true, class: "space-y-5" do |form| %>
+  <% if @category.errors.any? %>
+    <div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-900">
+      <div class="font-semibold">
+        <%= pluralize(@category.errors.count, "error") %> prohibited this category from being saved:
+      </div>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        <% @category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, class: "block text-sm font-medium text-slate-700" %>
+    <%= form.text_field :name, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+  </div>
+
+  <div class="flex items-center justify-end gap-2">
+    <%= link_to "Cancel", admin_categories_path, class: "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+    <%= form.submit class: "inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700" %>
+  </div>
+<% end %>
+

@@ -1,0 +1,84 @@
+<%= form_with model: [:admin, @place], local: true, class: "space-y-5" do |form| %>
+  <% if @place.errors.any? %>
+    <div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-900">
+      <div class="font-semibold">
+        <%= pluralize(@place.errors.count, "error") %> prohibited this place from being saved:
+      </div>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        <% @place.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <%= form.label :name, class: "block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :name, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= form.label :description, class: "block text-sm font-medium text-slate-700" %>
+      <%= form.text_area :description, rows: 4, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= form.label :category_id, "Category", class: "block text-sm font-medium text-slate-700" %>
+      <%= form.collection_select :category_id, Category.order(:name), :id, :name, { prompt: "Select a category" }, class: "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div>
+      <%= form.label :phone, class: "block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :phone, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div>
+      <%= form.label :email, class: "block text-sm font-medium text-slate-700" %>
+      <%= form.email_field :email, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= form.label :website, class: "block text-sm font-medium text-slate-700" %>
+      <%= form.url_field :website, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= form.label :address, class: "block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :address, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div>
+      <%= form.label :city, class: "block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :city, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div>
+      <%= form.label :postal_code, class: "block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :postal_code, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div>
+      <%= form.label :latitude, class: "block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :latitude, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div>
+      <%= form.label :longitude, class: "block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :longitude, class: "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="inline-flex items-center gap-2">
+        <%= form.check_box :confirmed, class: "h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-200" %>
+        <span class="text-sm font-medium text-slate-700">Confirmed</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-end gap-2">
+    <%= link_to "Cancel", admin_places_path, class: "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+    <%= form.submit class: "inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700" %>
+  </div>
+<% end %>
+

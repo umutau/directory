@@ -1,0 +1,35 @@
+<% content_for :title, "Admin - Categories" %>
+
+<div class="flex items-center justify-between gap-4">
+  <h1 class="text-2xl font-semibold tracking-tight">Categories</h1>
+
+  <div class="flex items-center gap-2">
+    <%= link_to "Back to admin", admin_root_path, class: "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+    <%= link_to "New category", new_admin_category_path, class: "inline-flex items-center rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700" %>
+    <%= button_to "Logout", admin_logout_path, method: :delete, class: "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+  </div>
+</div>
+
+<div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+  <table class="min-w-full divide-y divide-slate-200">
+  <thead>
+    <tr class="bg-slate-50">
+      <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Name</th>
+      <th class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">Actions</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-slate-200">
+    <% @categories.each do |category| %>
+      <tr>
+        <td class="px-4 py-3 text-sm text-slate-900"><%= category.name %></td>
+        <td class="px-4 py-3 text-right text-sm">
+          <%= link_to "Edit", edit_admin_category_path(category), class: "font-semibold text-indigo-700 hover:text-indigo-900" %>
+          <span class="mx-2 text-slate-300">|</span>
+          <%= button_to "Delete", admin_category_path(category), method: :delete, data: { confirm: "Are you sure?" }, class: "inline-flex items-center font-semibold text-rose-700 hover:text-rose-900", form: { class: "inline" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+  </table>
+</div>
+
